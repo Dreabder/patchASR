@@ -20,7 +20,7 @@ knitr::opts_chunk$set(
 **Specification version:** 0.1
 
 
-**Status:** Implemented in version 0.1.0
+**Status:** Implemented since version 0.1.0; current manuscript-associated release: version 0.1.1.
 
 ## Scope
 
@@ -508,13 +508,13 @@ $$
 V_{\mathrm{int}}(T)
 =
 V_{\mathrm{mother}}
-\;\dot\cup\;
+\dot\cup
 V_{\mathrm{patch},1}
-\;\dot\cup\;
+\dot\cup
 \cdots
-\;\dot\cup\;
+\dot\cup
 V_{\mathrm{patch},m}
-\;\dot\cup\;
+\dot\cup
 V_{\mathrm{boundary}},
 $$
 
@@ -701,17 +701,17 @@ component-level input and output contract.
 
 For the mother component, let
 
-\[
+$$
 \widehat{\mathbf{x}}_{\mathrm{mother}}
-\]
+$$
 
 denote the ancestral-state estimates returned by `asr_fun`.
 
-For each internal patch component \(P_k\), let
+For each internal patch component $P_k$, let
 
-\[
+$$
 \widehat{\mathbf{x}}_{\mathrm{patch},k}
-\]
+$$
 
 denote its independently reconstructed ancestral-state estimates.
 
@@ -733,30 +733,30 @@ Failure of any of these conditions must stop the patching procedure before compo
 
 ## 9. Boundary reconstruction
 
-Tree pruning and collapse may remove a shift parent \(I_k\) from the local mother-tree representation.
+Tree pruning and collapse may remove a shift parent $I_k$ from the local mother-tree representation.
 
 Such a node remains an internal node of the original phylogeny and must therefore receive an ancestral-state estimate in the final patched result.
 
 For each shift edge
 
-\[
+$$
 I_k \rightarrow J_k,
-\]
+$$
 
 let:
 
-- \(H_k = parent(I_k)\);
-- \(J'_k\) be the other child of \(I_k\);
-- \(d_{H_k I_k}\) be the original branch length from \(H_k\) to \(I_k\);
-- \(d_{I_k J'_k}\) be the original branch length from \(I_k\) to \(J'_k\).
+- $H_k = parent(I_k)$;
+- $J'_k$ be the other child of $I_k$;
+- $d_{H_k I_k}$ be the original branch length from $H_k$ to $I_k$;
+- $d_{I_k J'_k}$ be the original branch length from $I_k$ to $J'_k$.
 
 Boundary reconstruction uses the geometry of the original input tree, not branch lengths produced after pruning or collapsing derived components.
 
 ### 9.1 Single-boundary interpolation
 
-When the states associated with both \(H_k\) and \(J'_k\) are already known, the reconstructed state of \(I_k\) is obtained by branch-length-weighted linear interpolation:
+When the states associated with both $H_k$ and $J'_k$ are already known, the reconstructed state of $I_k$ is obtained by branch-length-weighted linear interpolation:
 
-\[
+$$
 \widehat{X}_{I_k}
 =
 \widehat{X}_{H_k}
@@ -768,11 +768,11 @@ When the states associated with both \(H_k\) and \(J'_k\) are already known, the
 \right)
 \frac{d_{H_k I_k}}
 {d_{H_k I_k}+d_{I_k J'_k}}.
-\]
+$$
 
 Equivalently,
 
-\[
+$$
 \widehat{X}_{I_k}
 =
 \frac{d_{I_k J'_k}}
@@ -782,9 +782,9 @@ Equivalently,
 \frac{d_{H_k I_k}}
 {d_{H_k I_k}+d_{I_k J'_k}}
 \widehat{X}_{J'_k}.
-\]
+$$
 
-Thus, the reconstructed boundary state lies at the relative branch-length position of \(I_k\) along the original \(H_k-I_k-J'_k\) path.
+Thus, the reconstructed boundary state lies at the relative branch-length position of $I_k$ along the original $H_k-I_k-J'_k$ path.
 
 ### 9.2 Sources of known boundary-adjacent states
 
@@ -804,8 +804,8 @@ If an adjacent node is itself an unresolved boundary node, its value is not yet 
 
 For every reconstructed boundary node:
 
-- \(H_k\), \(I_k\), and \(J'_k\) must refer to stable node identities in the original tree;
-- the edges \(H_k \rightarrow I_k\) and \(I_k \rightarrow J'_k\) must exist in the original tree;
+- $H_k$, $I_k$, and $J'_k$ must refer to stable node identities in the original tree;
+- the edges $H_k \rightarrow I_k$ and $I_k \rightarrow J'_k$ must exist in the original tree;
 - both required branch lengths must be finite and strictly positive;
 - all branch lengths used in interpolation must come from the original input tree;
 - every known adjacent state used in the interpolation must be finite;
@@ -822,7 +822,7 @@ Instead, all unresolved boundary states are represented jointly as unknowns in a
 
 ### 10.1 Boundary-state vector
 
-Suppose that \(m\) boundary nodes require reconstruction.
+Suppose that $m$ boundary nodes require reconstruction.
 
 Their unknown ancestral states are collected into the vector
 
@@ -842,7 +842,7 @@ derived from the interpolation equation defined in Section 9.
 
 ### 10.2 Boundary interpolation weights
 
-For boundary node \(I_k\), define
+For boundary node $I_k$, define
 
 $$
 w_{H,k}
@@ -890,23 +890,23 @@ $$
 
 where:
 
-- \(\mathbf{x}\) contains the unknown boundary states;
-- \(\mathbf{A}\) contains coefficients relating boundary nodes to one another;
-- \(\mathbf{b}\) contains contributions from already known mother, patch, or
+- $\mathbf{x}$ contains the unknown boundary states;
+- $\mathbf{A}$ contains coefficients relating boundary nodes to one another;
+- $\mathbf{b}$ contains contributions from already known mother, patch, or
   terminal states.
 
 The diagonal coefficient for each boundary equation is initially 1.
 
 If an adjacent node is another unresolved boundary node, its interpolation
 weight is subtracted from the corresponding off-diagonal entry of
-\(\mathbf{A}\).
+$\mathbf{A}$.
 
 If an adjacent node has an already known state, its weighted contribution is
-added to the corresponding entry of \(\mathbf{b}\).
+added to the corresponding entry of $\mathbf{b}$.
 
 ### 10.4 Two-boundary example
 
-Consider two unresolved boundary nodes, \(I_1\) and \(I_2\), with equations
+Consider two unresolved boundary nodes, $I_1$ and $I_2$, with equations
 
 $$
 \widehat{X}_{I_1}
@@ -926,7 +926,7 @@ a_2
 c_{21}\widehat{X}_{I_1},
 $$
 
-where \(a_1\) and \(a_2\) summarize weighted contributions from known node
+where $a_1$ and $a_2$ summarize weighted contributions from known node
 states.
 
 Rearranging gives
@@ -986,7 +986,7 @@ identities defined relative to the original input tree.
 
 ### 10.6 Solving the boundary system
 
-After \(\mathbf{A}\) and \(\mathbf{b}\) have been constructed, the boundary
+After $\mathbf{A}$ and $\mathbf{b}$ have been constructed, the boundary
 states are obtained by solving
 
 $$
@@ -1073,7 +1073,7 @@ E_{\mathrm{boundary}}
 $$
 
 denote the node-indexed estimate sets from the mother component, patch
-component \(k\), and boundary reconstruction, respectively.
+component $k$, and boundary reconstruction, respectively.
 
 The final patched estimate set is
 
@@ -1081,12 +1081,12 @@ $$
 E_{\mathrm{final}}
 =
 E_{\mathrm{mother}}
-\;\dot\cup\;
+\dot\cup
 \left(
 \dot\bigcup_{k=1}^{m}
 E_{\mathrm{patch},k}
 \right)
-\;\dot\cup\;
+\dot\cup
 E_{\mathrm{boundary}}.
 $$
 
@@ -1116,7 +1116,7 @@ the final result to be audited and interpreted.
 
 ### 11.2 Merge invariants
 
-Let \(V_{\mathrm{int}}(T)\) denote the complete set of internal nodes in the
+Let $V_{\mathrm{int}}(T)$ denote the complete set of internal nodes in the
 original tree.
 
 The merged result must satisfy

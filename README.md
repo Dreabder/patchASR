@@ -30,7 +30,7 @@ onto the internal nodes of the original tree.
 The manuscript-associated release of `patchASR` can be installed with:
 
 ``` r
-remotes::install_github("Dreabder/patchASR@v0.1.0")
+remotes::install_github("Dreabder/patchASR@v0.1.1")
 ```
 
 The current development version can be installed with:
@@ -429,7 +429,7 @@ be used externally as comparison or benchmark methods.
 
 ## Development status
 
-`patchASR` version `0.1.0` is the manuscript-associated public release.
+`patchASR` version `0.1.1` is the manuscript-associated public release.
 
 The package includes automated tests covering input validation, stable
 node identity, tree partitioning, component-wise reconstruction,

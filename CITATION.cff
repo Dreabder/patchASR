@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Cheng"
     given-names: "Yuqi"
-version: "0.1.0"
+version: "0.1.1"
 repository-code: "https://github.com/Dreabder/patchASR"
 url: "https://github.com/Dreabder/patchASR"
 license: "MIT"

@@ -19,3 +19,4 @@ dev/regression/results/
 
 # Local development backups
 R/*.before_*
+.Rproj.user/
