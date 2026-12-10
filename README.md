@@ -444,3 +444,49 @@ the package vignette.
 See the [patching algorithm
 specification](vignettes/patching-algorithm-specification.Rmd) for
 further details.
+
+## Complex SBLC configurations
+
+In addition to the standard patching workflow, `patchASR` supports three
+complex configurations of single-branch large changes (SBLCs):
+
+| Configuration | Candidate shift edges                      |
+|---------------|--------------------------------------------|
+| Continuous    | Two consecutive edges: H → I and I → J     |
+| Sister        | Two sister edges: I → J and I → J′         |
+| Root          | One edge descending directly from the root |
+
+The `patch_asr_complex()` function follows the same core input
+convention as `patch_asr()`, using a phylogenetic tree, observed
+terminal traits, a data frame of candidate shift edges, and an ASR
+backend. The additional `scenario` argument specifies the complex
+configuration.
+
+``` r
+fit <- patch_asr_complex(
+  tree = tree,
+  states = states,
+  shifts = shifts,
+  asr_fun = asr_ape_pic,
+  scenario = "continuous"
+)
+
+fit$ancestral_states
+fit$boundary_states
+fit$diagnostics
+```
+
+The `shifts` data frame contains `parent` and `child` columns referring
+to node numbers in the original input tree. The required reference nodes
+are identified automatically from the tree topology.
+
+The workflow partitions the tree into components, performs
+ancestral-state reconstruction using terminal observations only, and
+reconstructs boundary nodes according to configuration-specific rules.
+
+The function does not automatically detect evolutionary shifts.
+Candidate branches must be specified by the user. The supported
+configurations require rooted, fully bifurcating trees with positive
+branch lengths and the appropriate local topology. Each component must
+contain at least two tips, subject to any additional requirements of the
+selected ASR backend.
